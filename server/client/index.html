@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EduSmart</title>
+</head>
+<body style="font-family:Arial;text-align:center;background:#111;color:white;">
+
+    <h1>EduSmart Platform 🚀</h1>
+
+    <input id="answer" placeholder="Write answer..." />
+
+    <button onclick="check()">Check AI</button>
+
+    <p id="result"></p>
+
+    <script>
+        async function check() {
+            const answer = document.getElementById("answer").value;
+
+            const res = await fetch("http://localhost:5000/ai/check", {
+                method: "POST",
+                headers: {"Content-Type":"application/json"},
+                body: JSON.stringify({ answer })
+            });
+
+            const data = await res.json();
+
+            document.getElementById("result").innerText =
+                "Score: " + data.score + " | " + data.feedback;
+        }
+    </script>
+
+</body>
+</html>
